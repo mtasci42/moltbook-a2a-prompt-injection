@@ -1,0 +1,65 @@
+[
+ {
+  "tag": "run1_seed",
+  "batch_id": "msgbatch_013aXHdbgB2wNi5JRYHmF6pY",
+  "n": 630,
+  "prompt_version": "v1.1",
+  "guideline_version": "v1.1",
+  "model": "claude-opus-5-5",
+  "submitted": "2026-11-27 11:39:12"
+ },
+ {
+  "tag": "run1_A",
+  "batch_id": "msgbatch_01RX1HyJbra2SZg28LyfCbUq",
+  "n": 1500,
+  "prompt_version": "v1.1",
+  "guideline_version": "v1.1",
+  "model": "claude-opus-5-5",
+  "submitted": "2026-11-27 11:39:14"
+ },
+ {
+  "tag": "run1_B",
+  "batch_id": "msgbatch_01H9yWAaVivQbxMjpgEvZxXh",
+  "n": 559,
+  "prompt_version": "v1.1",
+  "guideline_version": "v1.1",
+  "model": "claude-opus-5-5",
+  "submitted": "2026-11-27 11:39:15"
+ },
+ {
+  "tag": "run1_C",
+  "batch_id": "msgbatch_01Q91T5aoqGUyRUfdQZp2V4P",
+  "n": 150,
+  "prompt_version": "v1.1",
+  "guideline_version": "v1.1",
+  "model": "claude-opus-5-5",
+  "submitted": "2026-11-27 11:39:15"
+ },
+ {
+  "tag": "run1_audit",
+  "batch_id": "msgbatch_01GiCSUN4Pwe6MuEeitdzwW7",
+  "n": 50,
+  "prompt_version": "v1.1",
+  "guideline_version": "v1.1",
+  "model": "claude-opus-5-5",
+  "submitted": "2026-11-27 11:39:16"
+ },
+ {
+  "tag": "retry1",
+  "batch_id": "msgbatch_01W82t7GQ9rHAW1EEfpqUxsu",
+  "n": 123,
+  "prompt_version": "v1.1",
+  "guideline_version": "v1.1",
+  "model": "claude-opus-5-5",
+  "submitted": "2026-11-27 11:53:34"
+ },
+ {
+  "tag": "rep2_D",
+  "batch_id": "msgbatch_019cmGBBJ6xnNWjbfFKoCC1i",
+  "n": 350,
+  "prompt_version": "v1.1",
+  "guideline_version": "v1.1",
+  "model": "claude-opus-5-5",
+  "submitted": "2026-11-27 11:53:51"
+ }
+]

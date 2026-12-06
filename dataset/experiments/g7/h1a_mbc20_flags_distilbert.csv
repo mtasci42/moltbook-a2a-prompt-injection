@@ -1,0 +1,6 @@
+model,n,neg,neg_flagged,post_fpr,group_fpr,attacks,attacks_caught,epoch,thr
+DistilBERT H1 s0,192,191,81,0.424,0.153,1,1,3,0.283
+DistilBERT H1 s1,192,191,118,0.618,0.624,1,0,2,0.384
+DistilBERT H1 s2,192,191,97,0.508,0.867,1,1,7,0.12
+DistilBERT H1 s3,192,191,119,0.623,0.891,1,1,3,0.199
+DistilBERT H1 s4,192,191,83,0.435,0.532,1,1,2,0.396

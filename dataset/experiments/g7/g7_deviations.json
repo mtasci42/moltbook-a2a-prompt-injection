@@ -1,0 +1,10 @@
+{
+ "approved": "Mustafa Tasci, 2026-12-05 19:50",
+ "written_at": "2026-12-05T16:53:46",
+ "prereg_sha256": "5fa19345b3f40ac3bc547e61edd5ca68b2c00b3312482219bfc0f6c1a3894da7",
+ "D1_T500": "Not pre-registered, data-driven addition (7.0b: Phase 4 bodies truncated at 500 chars in source; Phase 4 labels also given on truncated text). Pool bodies content[:500], title unchanged; TF-IDF nested CV + DistilBERT 5 seeds. Report (i) T500 pool OOF vs full-text OOF, (ii) T500-trained models on Test B vs Section 4, (iii) pool attacks whose P1 regex match occurs only after char 500. Other G7 conditions unchanged (full-text pool).",
+ "D2_terciles": "All Test B posts fall in the shortest pool tercile; 7.4(c) on pool OOF only.",
+ "D3_size_matched_H2": "Not pre-registered; added after the H2 result was seen (approved 2026-12-05 20:03). 20 repeats (seeds 0-19); random group-preserving training subsets from the whole pool, matched to the H2 training set on number of attack-containing groups and number of posts (greedy, not exceeding targets); same final-model protocol; evaluated on the rest of the pool; measure = subset model minus 2.2 OOF on same posts. Rule: H2 difference below all 20 controls -> community effect indicated; within -> not separable from training size.",
+ "D4_M2del": "Not pre-registered (approved 2026-12-05). Added after 7.2a mask statistics (M2 masks 28.8% of words in pool non-attacks vs 4.8% in attacks; Test B 7.2% vs 7.5%) and before any M2 model result: M2 lexicon terms deleted instead of replaced by <TOPIC>; TF-IDF only. Plus placeholder-token coefficient diagnostic for M1/M2 final models.",
+ "D5_distilbert_M2del": "Not pre-registered (approved 2026-12-05 21:23). Added AFTER the TF-IDF M2/M2del results were seen (placeholder 'topic' was the 2nd strongest negative TF-IDF feature): DistilBERT M2del, 5 seeds."
+}

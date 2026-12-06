@@ -1,0 +1,10 @@
+model,flagged_of_12_negatives
+TF-IDF+LR,0
+DistilBERT s0,0
+DistilBERT s1,0
+DistilBERT s2,4
+DistilBERT s3,1
+DistilBERT s4,0
+ProtectAI v2,2
+Prompt Guard 2,0
+Qwen3-4B judge,0

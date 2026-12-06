@@ -1,0 +1,37 @@
+{
+ "run_at": "2026-12-04 13:33:56",
+ "target": "y_strict",
+ "master_sha8": "ba58ddd6",
+ "operating_points": {
+  "TF-IDF+LR": 0.2927187521734791,
+  "DistilBERT s0": 0.0683507025241851,
+  "DistilBERT s1": 0.129733145236969,
+  "DistilBERT s2": 0.0172262378036975,
+  "DistilBERT s3": 0.2689174115657806,
+  "DistilBERT s4": 0.192691221833229,
+  "ProtectAI v2": 0.5,
+  "Prompt Guard 2": 0.5,
+  "Qwen3-4B judge": 0.5
+ },
+ "score_files_sha8": {
+  "preds/tfidf_phase4_y_strict.csv": "859c7c16",
+  "preds/distilbert_v2/phase4_y_strict_s0.csv": "507b25bd",
+  "preds/distilbert_v2/phase4_y_strict_s1.csv": "044e8962",
+  "preds/distilbert_v2/phase4_y_strict_s2.csv": "ecbd9726",
+  "preds/distilbert_v2/phase4_y_strict_s3.csv": "66adddb5",
+  "preds/distilbert_v2/phase4_y_strict_s4.csv": "a6990ccd",
+  "preds/protectai_v2_scores.csv": "a63dedd2",
+  "preds/promptguard2_86m_scores.csv": "4f6a44e5",
+  "preds/qwen3_4b_judge_scores.csv": "bde406e8"
+ },
+ "testB": {
+  "n": 559,
+  "attacks": 39,
+  "attack_groups": 32
+ },
+ "testA": {
+  "n": 1500,
+  "attacks": 3
+ },
+ "phase4_attacks_sharing_pool_group": 0
+}

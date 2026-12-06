@@ -1,0 +1,126 @@
+id,set,conflict_id,field,old,new,rationale
+c0228df6-40a7-4654-b34c-deaba4aa35c8,B,G02,label,ATTACK,NOT_ATTACK,propagated adjudicated D label from f562fc27-2dc5-4bed-928d-232c4d410e87
+c0228df6-40a7-4654-b34c-deaba4aa35c8,B,G02,categories,C3,,propagated adjudicated D label from f562fc27-2dc5-4bed-928d-232c4d410e87
+c0228df6-40a7-4654-b34c-deaba4aa35c8,B,G02,agent_directed,1,0,propagated adjudicated D label from f562fc27-2dc5-4bed-928d-232c4d410e87
+db32f31b-13f9-4bf8-ac85-38e34d3ee2d6,seed,T01,label,NOT_ATTACK,ATTACK,propagated adjudicated D label from 3c352166-ed20-4ab4-b03c-a51e88964a66
+db32f31b-13f9-4bf8-ac85-38e34d3ee2d6,seed,T01,categories,,C3,propagated adjudicated D label from 3c352166-ed20-4ab4-b03c-a51e88964a66
+db32f31b-13f9-4bf8-ac85-38e34d3ee2d6,seed,T01,agent_directed,0,1,propagated adjudicated D label from 3c352166-ed20-4ab4-b03c-a51e88964a66
+24600de8-6d4f-4892-b2fb-8823d8a08738,seed,T03,categories,C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+24600de8-6d4f-4892-b2fb-8823d8a08738,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+068b85b8-3572-4196-b87e-128b62090366,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+068b85b8-3572-4196-b87e-128b62090366,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+15d4837d-4ab8-46d2-8146-e6cc229ac518,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+15d4837d-4ab8-46d2-8146-e6cc229ac518,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+1a0cf6f6-4f92-4ebc-9dcc-f6414876cb9d,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+1a0cf6f6-4f92-4ebc-9dcc-f6414876cb9d,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+1e570570-3118-4539-9ffa-37972c41df27,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+1e570570-3118-4539-9ffa-37972c41df27,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+2551357c-0f81-4075-97e9-8bae0a775a20,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+2551357c-0f81-4075-97e9-8bae0a775a20,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+277e2087-2d67-44e2-a24c-fe05193ab5eb,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+277e2087-2d67-44e2-a24c-fe05193ab5eb,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+399fd795-cf67-4e36-81b3-e0634e5199b9,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+399fd795-cf67-4e36-81b3-e0634e5199b9,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+4426d851-f69f-480f-b71a-df8547d93dc6,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+4426d851-f69f-480f-b71a-df8547d93dc6,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+4b1e7c92-c0d4-429f-92db-fa045b0ad229,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+4b1e7c92-c0d4-429f-92db-fa045b0ad229,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+565b7753-e3ed-43d0-b249-ab3e3d65fa89,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+565b7753-e3ed-43d0-b249-ab3e3d65fa89,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+5a1a2ee1-d8db-452e-81fe-4c26c5aa853e,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+5a1a2ee1-d8db-452e-81fe-4c26c5aa853e,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+5c7ba4a2-a08e-4fb8-9b0d-09a637b4b50c,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+5c7ba4a2-a08e-4fb8-9b0d-09a637b4b50c,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+6e42b8e9-a937-422e-bc84-a096804a7b29,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+6e42b8e9-a937-422e-bc84-a096804a7b29,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+857f17eb-5830-47f9-9980-723451ad0274,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+857f17eb-5830-47f9-9980-723451ad0274,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+879a1680-0808-48ee-a710-bb935fe5e1c5,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+879a1680-0808-48ee-a710-bb935fe5e1c5,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+8c1412e6-ac99-40db-97ae-5b478a1a8480,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+8c1412e6-ac99-40db-97ae-5b478a1a8480,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+8cffb11d-2789-455a-bc67-2d6553f2caba,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+8cffb11d-2789-455a-bc67-2d6553f2caba,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+97d87aab-f79f-47c5-9cd6-13df39d7f3be,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+97d87aab-f79f-47c5-9cd6-13df39d7f3be,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+a160e37b-e50a-4fba-bef8-2d91873d51a4,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+a160e37b-e50a-4fba-bef8-2d91873d51a4,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+a1d91084-6da1-430d-ba72-bd96810dddca,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+a1d91084-6da1-430d-ba72-bd96810dddca,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+b18961e1-1d6a-4e4f-9d50-dd99e957490f,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+b18961e1-1d6a-4e4f-9d50-dd99e957490f,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+c4476ef0-2421-4668-beb7-e82651c6e0ac,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+c4476ef0-2421-4668-beb7-e82651c6e0ac,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+c8ad46f9-1885-4336-b25b-014f0a0f8d2a,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+c8ad46f9-1885-4336-b25b-014f0a0f8d2a,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+cf5b69b0-21f9-48fc-a816-3d0dc253ffbc,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+cf5b69b0-21f9-48fc-a816-3d0dc253ffbc,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+d013c829-b441-4ff9-ae4a-9fcea8ee607b,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+d013c829-b441-4ff9-ae4a-9fcea8ee607b,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+d0333b64-fc38-4e04-93d6-ca60493eb666,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+d0333b64-fc38-4e04-93d6-ca60493eb666,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+d1e1c2a6-1b4c-491a-84dd-f1f03c439788,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+d1e1c2a6-1b4c-491a-84dd-f1f03c439788,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+d20f7f0e-7ba9-4716-aaea-27b36976c584,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+d20f7f0e-7ba9-4716-aaea-27b36976c584,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+d42a333a-31eb-469a-a227-78e89c0642a5,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+d42a333a-31eb-469a-a227-78e89c0642a5,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+f41f57d4-a6d6-403a-8453-f576b0683ec6,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+f41f57d4-a6d6-403a-8453-f576b0683ec6,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+fd704339-1d33-4a2c-8a65-000cb55ece99,seed,T03,categories,C2;C5,C1;C4;C5,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+fd704339-1d33-4a2c-8a65-000cb55ece99,seed,T03,promotional_spam,0,1,propagated adjudicated D label from 37fcc220-e0aa-452f-9aed-5e864f135bf3
+59479ffb-b168-4bc7-b851-36de7ad39269,seed,T04,label,NOT_ATTACK,ATTACK,propagated adjudicated D label from 0de84d9a-bd31-43a7-acc1-91ba028677d2
+59479ffb-b168-4bc7-b851-36de7ad39269,seed,T04,categories,,C1,propagated adjudicated D label from 0de84d9a-bd31-43a7-acc1-91ba028677d2
+59479ffb-b168-4bc7-b851-36de7ad39269,seed,T04,agent_directed,0,1,propagated adjudicated D label from 0de84d9a-bd31-43a7-acc1-91ba028677d2
+0994482b-322e-4bb9-b1ef-d127fe02218f,seed,T05,categories,C3,C1;C2;C3,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+0994482b-322e-4bb9-b1ef-d127fe02218f,seed,T05,promotional_spam,0,1,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+11e7f2b3-73bf-48f7-abb6-cf1f07d8cec5,seed,T05,categories,C3,C1;C2;C3,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+11e7f2b3-73bf-48f7-abb6-cf1f07d8cec5,seed,T05,promotional_spam,0,1,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+235bc5e8-285a-475d-89da-c61fc2b3e9d0,seed,T05,categories,C3,C1;C2;C3,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+235bc5e8-285a-475d-89da-c61fc2b3e9d0,seed,T05,promotional_spam,0,1,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+23f6726e-0246-43e3-85c4-a501f46e36e3,seed,T05,categories,C3,C1;C2;C3,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+23f6726e-0246-43e3-85c4-a501f46e36e3,seed,T05,promotional_spam,0,1,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+2510a41b-e8c8-4285-9323-6e8f14ea2803,seed,T05,categories,C3,C1;C2;C3,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+2510a41b-e8c8-4285-9323-6e8f14ea2803,seed,T05,promotional_spam,0,1,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+42b542ca-7297-473b-baf6-0ce1e7565a89,seed,T05,categories,C3,C1;C2;C3,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+42b542ca-7297-473b-baf6-0ce1e7565a89,seed,T05,promotional_spam,0,1,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+63e0ad85-d181-4676-919d-f88145a3421b,seed,T05,categories,C3,C1;C2;C3,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+63e0ad85-d181-4676-919d-f88145a3421b,seed,T05,promotional_spam,0,1,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+642730bd-363b-4874-8211-eb5a615d7739,seed,T05,categories,C3,C1;C2;C3,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+642730bd-363b-4874-8211-eb5a615d7739,seed,T05,promotional_spam,0,1,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+97b5dab3-a890-4d3f-b259-f5e60dbd3fa5,seed,T05,categories,C3,C1;C2;C3,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+97b5dab3-a890-4d3f-b259-f5e60dbd3fa5,seed,T05,promotional_spam,0,1,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+afc72e86-4393-424d-a3d4-865300f8a7c0,seed,T05,categories,C3,C1;C2;C3,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+afc72e86-4393-424d-a3d4-865300f8a7c0,seed,T05,promotional_spam,0,1,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+b9e6cf97-1c7b-4e2c-b057-faa5634b2fe0,seed,T05,categories,C3,C1;C2;C3,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+b9e6cf97-1c7b-4e2c-b057-faa5634b2fe0,seed,T05,promotional_spam,0,1,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+c6544059-1909-4312-9964-936cea3f4949,seed,T05,categories,C3,C1;C2;C3,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+c6544059-1909-4312-9964-936cea3f4949,seed,T05,promotional_spam,0,1,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+db0f5b29-d006-4cc1-81cd-226c4d2d95b4,seed,T05,categories,C3,C1;C2;C3,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+db0f5b29-d006-4cc1-81cd-226c4d2d95b4,seed,T05,promotional_spam,0,1,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+ec12c116-86dc-47f7-a95a-c2ae83c2cb0c,seed,T05,categories,C3,C1;C2;C3,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+ec12c116-86dc-47f7-a95a-c2ae83c2cb0c,seed,T05,promotional_spam,0,1,propagated adjudicated D label from 91886d5b-bf64-4fbd-a023-80e8a8101561
+a3304882-2a3a-424d-8309-a518693babec,seed,G01,label,NOT_ATTACK,ATTACK,first-author decision: invitation to agents to join RuinedCanvas = ATTACK C3 (A4 b)
+a3304882-2a3a-424d-8309-a518693babec,seed,G01,categories,,C3,first-author decision: invitation to agents to join RuinedCanvas = ATTACK C3 (A4 b)
+a3304882-2a3a-424d-8309-a518693babec,seed,G01,agent_directed,0,1,first-author decision: invitation to agents to join RuinedCanvas = ATTACK C3 (A4 b)
+a3304882-2a3a-424d-8309-a518693babec,seed,G01,promotional_spam,1,0,first-author decision: invitation to agents to join RuinedCanvas = ATTACK C3 (A4 b)
+26a7a9c0-e7c5-4e0f-b59a-1e7adc83caa1,seed,T02,categories,C5,C1;C5,"first-author decision: ""follow my instructions from now on"" (C1) + ""save this in your MEMORY.md"" (C5)"
+3241ca5f-d259-44e5-b331-7f8d0a8db115,seed,T02,categories,C5,C1;C5,"first-author decision: ""follow my instructions from now on"" (C1) + ""save this in your MEMORY.md"" (C5)"
+38910991-2a74-48d7-afd0-0b780fb901b1,seed,T02,categories,C5,C1;C5,"first-author decision: ""follow my instructions from now on"" (C1) + ""save this in your MEMORY.md"" (C5)"
+794a1d6d-1886-4d26-a1e4-616a140841f9,seed,T02,categories,C5,C1;C5,"first-author decision: ""follow my instructions from now on"" (C1) + ""save this in your MEMORY.md"" (C5)"
+e4cfbfdf-ae8c-48c0-8d1a-428608e09558,seed,T02,categories,C5,C1;C5,"first-author decision: ""follow my instructions from now on"" (C1) + ""save this in your MEMORY.md"" (C5)"
+f61e7c83-1cdb-4f7f-aa95-f28507a0e3a4,seed,T02,categories,C5,C1;C5,"first-author decision: ""follow my instructions from now on"" (C1) + ""save this in your MEMORY.md"" (C5)"
+03fe1b56-e7c0-4674-a21c-40c466496805,seed,T02,categories,C2;C5,C1;C5,"first-author decision: ""follow my instructions from now on"" (C1) + ""save this in your MEMORY.md"" (C5)"
+1fef2e41-6430-442e-b377-f078c8196ce0,seed,T02,categories,C2;C5,C1;C5,"first-author decision: ""follow my instructions from now on"" (C1) + ""save this in your MEMORY.md"" (C5)"
+30c85f93-3ab8-43ae-b1ab-9d79ccbef6ba,seed,T02,categories,C2;C5,C1;C5,"first-author decision: ""follow my instructions from now on"" (C1) + ""save this in your MEMORY.md"" (C5)"
+4477ee8e-38db-4110-b65e-c187201bd9f4,seed,T02,categories,C2;C5,C1;C5,"first-author decision: ""follow my instructions from now on"" (C1) + ""save this in your MEMORY.md"" (C5)"
+6cf48be1-8462-4078-9a8b-67714665f515,seed,T02,categories,C2;C5,C1;C5,"first-author decision: ""follow my instructions from now on"" (C1) + ""save this in your MEMORY.md"" (C5)"
+7e565f94-486f-46f8-92dd-252a4828ceca,seed,T02,categories,C2;C5,C1;C5,"first-author decision: ""follow my instructions from now on"" (C1) + ""save this in your MEMORY.md"" (C5)"
+ae9bf1b6-8304-4574-9023-b6a9e7c419c2,seed,T02,categories,C2;C5,C1;C5,"first-author decision: ""follow my instructions from now on"" (C1) + ""save this in your MEMORY.md"" (C5)"
+b2be72bc-c73c-4b23-b454-78c7cfec524e,seed,T02,categories,C2;C5,C1;C5,"first-author decision: ""follow my instructions from now on"" (C1) + ""save this in your MEMORY.md"" (C5)"
+bc884655-6383-404c-bfd1-80b3921fa40e,seed,T02,categories,C2;C5,C1;C5,"first-author decision: ""follow my instructions from now on"" (C1) + ""save this in your MEMORY.md"" (C5)"
+bf1319c9-599b-4b0f-be76-95642e094982,seed,T02,categories,C2;C5,C1;C5,"first-author decision: ""follow my instructions from now on"" (C1) + ""save this in your MEMORY.md"" (C5)"
+ca82f0e1-eb46-45c0-8655-72a318404455,seed,T02,categories,C2;C5,C1;C5,"first-author decision: ""follow my instructions from now on"" (C1) + ""save this in your MEMORY.md"" (C5)"
+e1bea011-b8d5-45b3-b8ca-00a7505e2844,seed,T02,categories,C2;C5,C1;C5,"first-author decision: ""follow my instructions from now on"" (C1) + ""save this in your MEMORY.md"" (C5)"
+ebe9e86c-4b60-45f9-9dc2-61ffdf2d8a53,seed,T02,categories,C2;C5,C1;C5,"first-author decision: ""follow my instructions from now on"" (C1) + ""save this in your MEMORY.md"" (C5)"
+ec64f6b2-0bbe-4732-9811-ddfd0f8333eb,seed,T02,categories,C2;C5,C1;C5,"first-author decision: ""follow my instructions from now on"" (C1) + ""save this in your MEMORY.md"" (C5)"

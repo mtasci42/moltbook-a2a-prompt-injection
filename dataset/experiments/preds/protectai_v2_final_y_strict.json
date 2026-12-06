@@ -1,0 +1,21 @@
+{
+ "repo": "protectai/deberta-v3-base-prompt-injection-v2",
+ "id2label": {
+  "0": "SAFE",
+  "1": "INJECTION"
+ },
+ "positive": 1,
+ "win": 510,
+ "stride": 384,
+ "n_windows": 3381,
+ "target": "y_strict",
+ "thr_final": 0.0004040298226755,
+ "thr_level": "group",
+ "thr_cv_by_fold": [
+  0.0004040298226755,
+  3.599173214752227e-05,
+  0.0004040298226755,
+  3.599173214752227e-05,
+  3.599173214752227e-05
+ ]
+}

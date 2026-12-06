@@ -1,0 +1,11 @@
+{
+ "role_col": "role",
+ "length_tercile_cuts_words": [
+  120.0,
+  248.0
+ ],
+ "h2_eligible": [
+  "general"
+ ],
+ "prereg_sha256": "5fa19345b3f40ac3bc547e61edd5ca68b2c00b3312482219bfc0f6c1a3894da7"
+}

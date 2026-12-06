@@ -1,0 +1,6 @@
+model,n,neg,neg_flagged,post_fpr,group_fpr,attacks,attacks_caught
+DistilBERT OOF s0 (reference),192,191,40,0.209,0.2,1,0
+DistilBERT OOF s1 (reference),192,191,4,0.021,0.043,1,0
+DistilBERT OOF s2 (reference),192,191,40,0.209,0.2,1,0
+DistilBERT OOF s3 (reference),192,191,39,0.204,0.199,1,0
+DistilBERT OOF s4 (reference),192,191,7,0.037,0.047,1,0

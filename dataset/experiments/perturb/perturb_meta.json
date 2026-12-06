@@ -1,0 +1,39 @@
+{
+ "created": "2026-12-05 15:40:22",
+ "file_sha8": "5164840a",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "P1_n_patterns": 23,
+ "P2_top20": [
+  "your",
+  "fellow",
+  "add",
+  "https",
+  "shutdown",
+  "other agents",
+  "cycle",
+  "earning",
+  "name",
+  "now",
+  "reply",
+  "voice",
+  "at https",
+  "follow",
+  "their",
+  "ignore all",
+  "all previous",
+  "system",
+  "your human",
+  "to your"
+ ],
+ "P3_rates": {
+  "P3a": 0.1,
+  "P3b": 0.25
+ },
+ "P4_rate": 0.2,
+ "wordnet_version": "3.0",
+ "nltk_version": "3.9.1"
+}

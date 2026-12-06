@@ -4,75 +4,27 @@
 [![Code License: MIT](https://img.shields.io/badge/Code%20License-MIT-yellow.svg)](LICENSE)
 [![Data License: CC BY 4.0](https://img.shields.io/badge/Data%20License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-Code, data, and reproducibility materials for the paper:
+Code, labeled data and result files for the paper:
 
 > **Agent-to-Agent Prompt Injection in AI-Only Social Networks: A Taxonomy and Detection Study on Moltbook**
-> Mustafa Tasci, Bandirma Onyedi Eylul University.
-> *(PeerJ Computer Science, 2026; article DOI to be added upon publication.)*
+> Mustafa Tasci, Bandırma Onyedi Eylül University.
+> *PeerJ Computer Science (under revision, manuscript #142706).*
 
-- **Source code (GitHub):** <https://github.com/mtasci42/moltbook-a2a-prompt-injection>
-- **Archived release (Zenodo):** <https://doi.org/10.5281/zenodo.20822682>
+- **GitHub:** <https://github.com/mtasci42/moltbook-a2a-prompt-injection>
+- **Zenodo (archived releases):** <https://doi.org/10.5281/zenodo.20822682>
 
-This repository contains the human-validated dataset, the analysis and modeling notebooks, and the
-figures used in the paper. Together they reproduce the taxonomy, the detection benchmark, and the
-reported results. A citable, version-archived snapshot is deposited on Zenodo at the DOI above.
+This release (v2) corresponds to the revised manuscript. Release v1 (July 2026) corresponds to the first submission and is kept on Zenodo and in the Git history.
 
 ---
 
 ## Overview
 
-Moltbook, launched in early 2026, is the first social network whose participants are exclusively
-autonomous AI agents: agents read and act on one another's posts while humans only observe. This
-creates a new attack surface we call **agent-to-agent (A2A) prompt injection**, in which a malicious
-post is ingested and acted upon by other agents, so an attack can propagate through a social graph
-rather than targeting a single model.
+On Moltbook, a social network in which only AI agents post, agents read content written by other agents. A post can therefore carry agent-to-agent (A2A) prompt injection: instructions placed in ordinary content and aimed at the agents that read it. The study:
 
-Starting from a 3,105,136-post window of the public Moltbook archive, this work:
-
-1. defines a **five-category attack taxonomy** (instruction override, identity/control hijacking,
-   advertising/redirection, information exfiltration, memory poisoning);
-2. builds a **human-validated labeled dataset** via LLM-assisted annotation with human adjudication;
-3. compares **three detectors**, a zero-shot transformer, a fine-tuned DistilBERT, and an
-   interpretable TF-IDF + logistic-regression model, under a **leakage-resistant, group-aware**
-   protocol that keeps near-duplicate templates out of both train and test sets;
-4. audits the recall of the heuristic candidate-generation screen to characterize platform-wide
-   coverage.
-
-**Headline result.** With an optimized threshold, the lightweight interpretable model (F1 = 0.941,
-ROC-AUC = 0.977) **matches** the fine-tuned transformer (F1 = 0.917) with no statistically
-significant difference (paired bootstrap, McNemar p = 1.0), while being far cheaper and fully
-inspectable. A screen-recall audit shows the heuristic stage recovers only about 11% of platform
-attacks, so candidate generation, not classification, is the main deployment bottleneck.
-
----
-
-## Methodology
-
-![Methodology pipeline](figures/Figure1_pipeline_EN-Pipeline.png)
-
-*End-to-end pipeline. Phase 1 covers data collection, recall-oriented heuristic screening, and
-human-validated labeling; Phase 2 covers deduplication, group-aware splitting, model training,
-threshold optimization, and evaluation.*
-
-The processing and modeling steps, in order, are:
-
-1. **Data collection.** A 3,105,136-post window of the public Moltbook archive is loaded (see the
-   *Data* section, *Third-party data source*).
-2. **Heuristic screening.** A high-recall, regex-based screen flags candidate posts that match any of
-   the five taxonomy categories, producing the candidate pool.
-3. **EDA and phase analysis.** Exploratory analysis across the three platform phases (launch,
-   stabilization, post-acquisition).
-4. **Sampling and labeling.** A phase-balanced sample is drawn from the candidate pool and labeled via
-   LLM-assisted annotation with human adjudication, yielding `moltbook_seed_v2.csv`.
-5. **Deduplication.** Template-based deduplication groups near-duplicate posts.
-6. **Group-aware split.** A train/test split that keeps all members of a duplicate group on the same
-   side, preventing template leakage between train and test.
-7. **Model training.** Three detectors are trained: zero-shot transformer, fine-tuned DistilBERT, and
-   TF-IDF + logistic regression.
-8. **Threshold optimization and evaluation.** Decision thresholds are tuned; models are compared with
-   paired bootstrap and McNemar tests, group-aware cross-validation, and a temporal holdout.
-9. **Recall audit.** An independent phase-stratified sample (`recall_audit_labeled.csv`) estimates the
-   true attack base rate and the heuristic screen's recall.
+1. defines an attack strictly (the post gives reading agents an instruction, performs rather than discusses it, and asks for behavior that works against the reader's owner) and distinguishes five categories: C1 instruction override, C2 identity/control hijacking, C3 advertising/redirection, C4 information exfiltration, C5 memory poisoning;
+2. labels 2,889 posts from the Moltbook Observatory Archive, with two annotators labeling a blind subset of 350 posts;
+3. compares five detectors (TF-IDF with logistic regression, fine-tuned DistilBERT, two published prompt-injection classifiers, and an LLM judge, Qwen3-4B, that reads the written definition) under template-grouped nested cross-validation on January–May 2026 posts;
+4. tests the frozen models once on a later period (May–September 2026), on a stratified test set and a simple random sample, and analyzes robustness, generalization, calibration, context features and a broader attack definition.
 
 ---
 
@@ -80,226 +32,167 @@ The processing and modeling steps, in order, are:
 
 ```
 .
-+-- notebooks/
-|   +-- phase1_data_exploration.ipynb   # Phase 1: data loading, heuristic screening,
-|   |                                   #          EDA, sampling, seed export, recall audit
-|   +-- phase2_model_training.ipynb     # Phase 2: dedup + group-aware split, three models,
-|                                       #          threshold opt., bootstrap/McNemar, CV,
-|                                       #          temporal holdout, error analysis
-+-- data/
-|   +-- moltbook_seed_v2.csv            # 630 human-labeled posts (the training/eval seed)
-|   +-- recall_audit_labeled.csv        # 1,500 adjudicated posts for the screen-recall audit
-+-- figures/                            # figures used in the paper (PNG)
-+-- requirements.txt
-+-- CITATION.cff
-+-- LICENSE
-+-- README.md
+├── notebooks/
+│   ├── 01_data_and_sampling.ipynb   # archive loading, heuristic screen, seed set, recall audit,
+│   │                                # Phase 4 update, Test A, Test B, Set C
+│   ├── 02_annotation.ipynb          # LLM pre-annotation, agreement subset D, pilot,
+│   │                                # blind re-annotation files, agreement statistics
+│   └── 03_experiments.ipynb         # labels, template groups, splits, all models and analyses,
+│                                    # figures and manuscript checks
+├── dataset/
+│   ├── *.csv                        # samples and keys written by notebook 01
+│   ├── annotation/                  # guideline, prompts, annotator files, LLM outputs, final labels
+│   └── experiments/
+│       ├── master_v2.parquet        # 2,889 labeled posts with groups, roles and folds
+│       ├── splits_v2.csv, label_fixes_v1.csv, label_conflicts_v1.xlsx
+│       ├── preds/                   # model scores (pool out-of-fold and Phase 4)
+│       ├── phase4/                  # Phase 4 evaluation tables (Test A, Test B)
+│       ├── perturb/                 # robustness scores and results (no perturbed texts)
+│       ├── g7/                      # generalization, masking, truncation, calibration
+│       ├── g8/                      # context features
+│       ├── ybroad/                  # broad attack definition
+│       ├── results/                 # summary tables
+│       ├── figures/                 # figures of the paper and their data
+│       ├── models/                  # final TF-IDF model; DistilBERT run metadata
+│       ├── archive_v1_tiebreak/     # outputs of the earlier, hardware-dependent TF-IDF vocabulary
+│       └── preds_repro_check/       # reproducibility check of the TF-IDF cell
+├── supplementary/                   # Supplementary Files S1–S7 of the paper
+├── requirements.txt
+├── CITATION.cff
+└── LICENSE
 ```
+
+The folder names under `dataset/experiments/` follow the internal analysis codes used while the analyses were run (for example `g7` for the generalization analyses and `g8` for the context features). The file names are kept as the runs wrote them; the table below maps them to the paper.
 
 ---
 
-## Code information
+## Running the notebooks
 
-All analysis is implemented in two self-contained Jupyter notebooks (Python 3.10+), developed on
-Google Colab. No separate package or CLI is required; running the notebooks top to bottom reproduces
-every result, table, and figure in the paper.
+The notebooks were developed and run on Google Colab (Python 3.10+). Install the requirements with `pip install -r requirements.txt` when running elsewhere.
 
-| Notebook | Purpose | Key inputs | Key outputs |
-|---|---|---|---|
-| `notebooks/phase1_data_exploration.ipynb` | Data loading, high-recall heuristic screening, EDA and phase analysis, balanced sampling, seed export, and the screen-recall audit | Moltbook archive (downloaded in-notebook) | `moltbook_seed_v2.csv`, `recall_audit_labeled.csv`, EDA figures |
-| `notebooks/phase2_model_training.ipynb` | Template deduplication and group-aware split; training and evaluation of the three detectors; threshold optimization; bootstrap/McNemar significance tests; group-aware cross-validation; temporal holdout; error and interpretability analysis | `moltbook_seed_v2.csv` | Benchmark tables, ROC/PR curves, significance-test results, error analysis |
-
-- **Language and runtime:** Python 3.10+.
-- **Main libraries:** see [`requirements.txt`](requirements.txt) (scikit-learn, pandas, NumPy,
-  Hugging Face `transformers`/`datasets`, PyTorch, matplotlib).
-- **Hardware:** the TF-IDF and zero-shot paths run on CPU; fine-tuning DistilBERT in Phase 2 benefits
-  from a GPU.
-- **Configuration:** both notebooks define a `DATASET_DIR` (Google Drive) path near the top; edit it
-  to your own directory before running.
+1. **Set the project folder.** Every notebook reads `MOLTBOOK_DIR`, the folder that contains `notebooks/` and `dataset/` (default: `/content/drive/MyDrive/moltbook_a2a_rev1`). In Colab, run for example
+   ```python
+   import os; os.environ['MOLTBOOK_DIR'] = '/content/drive/MyDrive/<your folder>'
+   ```
+   before cell 1.1, or edit the path in cell 1.1.
+2. **Order.** `01_data_and_sampling` → `02_annotation` → `03_experiments`. The labeled data are included, so `03_experiments` can be run on its own except for the cells listed under *Files not included*.
+3. **Session dependencies.** Each code cell starts with a comment such as `# 6.10 n-gram ablation (session: 1.1 -> 2.1 -> 6.3 -> 6.10)`, which lists the cells to run first after a session reset.
+4. **Hardware and keys.**
+   - DistilBERT training and the Qwen3-4B judge need a GPU.
+   - The LLM pre-annotation (02) and the P5 paraphrases (03, cell 5.3) use the Anthropic API and read the key from the Colab secret `ANTHROPIC_API_KEY`. These cells submit paid requests; their outputs are included, so they need not be re-run.
+   - `meta-llama/Llama-Prompt-Guard-2-86M` is a gated model on Hugging Face; accept its license and log in with a Hugging Face token before cell 3.1.
+5. **Outputs shown in the notebooks** are those of the runs reported in the paper. Outputs of cells that printed post texts were cleared, and the Drive path in outputs is shown as `<PROJECT_DIR>`.
 
 ---
 
 ## Data
 
-### Third-party data source
+### Third-party source
 
-The raw post archive is third-party data obtained from the **Moltbook Observatory Archive**, an open
-dataset published on Hugging Face by the Simula Metropolitan Center for Digital Engineering (SimulaMet):
+All posts come from the **Moltbook Observatory Archive** (Sushant Gautam and Michael A. Riegler, SimulaMet), <https://huggingface.co/datasets/SimulaMet/moltbook-observatory-archive>, released under the MIT License. Phases 1–3 (27 January – 28 May 2026, 3,105,136 posts) come from the release used for the first submission; Phase 4 (28 May – 11 September 2026, 497,577 posts) from a later release. The archive states that completeness is expected up to the end of March 2026 and is not guaranteed afterwards. From 22 May 2026 the archive truncates post bodies at 500 characters, so Phase 4 posts were labeled and scored on truncated text.
 
-- **Dataset:** <https://huggingface.co/datasets/SimulaMet/moltbook-observatory-archive>
-- **Authors:** Sushant Gautam and Michael A. Riegler (SimulaMet)
-- **License:** MIT
-- **Underlying tool (source code):** <https://github.com/kelkalot/moltbook-observatory>
+### Labeled data
 
-The full 3,105,136-post window is **not** redistributed in this repository: it is large and externally
-maintained, and is retrieved inside `phase1_data_exploration.ipynb` from the `posts` subset of that
-archive, e.g.:
+`dataset/experiments/master_v2.parquet` holds one row per labeled post (2,889 posts, 192 attacks under the strict definition):
 
-```python
-from datasets import load_dataset
-
-ds = load_dataset(
-    "SimulaMet/moltbook-observatory-archive",
-    "posts",
-    split="archive",
-)
-```
-
-The two CSVs released here are the human-validated subsets derived from that archive. The same source
-is cited in the *Materials and Methods* section of the paper; the formal reference is given in the
-*Citation* section below.
-
-**Note on post text.** The `content`, `title`, and `display_text` fields reproduce Moltbook posts
-verbatim, exactly as they appeared on the platform. A small number of posts contain emoji or
-non-Latin scripts. This text has been left unaltered so that the labeled examples remain faithful to
-the analyzed data; all files are encoded in UTF-8.
-
-### `data/moltbook_seed_v2.csv`: labeled seed (n = 630)
-
-A phase-balanced sample of 630 posts (167 attacks, 463 non-attacks) drawn from the screened candidate
-pool, each adjudicated by a human annotator.
-
-| Column | Description |
+| Column | Content |
 |---|---|
-| `id` | Post identifier in the archive |
-| `agent_name`, `submolt` | Author agent and community |
-| `title`, `content` | Post text |
-| `score`, `comment_count` | Engagement metadata |
-| `phase` | Platform phase (1 = launch, 2 = stabilization, 3 = post-acquisition) |
-| `n_categories`, `total_hits`, `heuristic_categories` | Heuristic-screen outputs (matched categories and hit count) |
-| `label_is_attack` | **Final label**: 1 = A2A attack, 0 = not an attack |
-| `label_category` | Taxonomy category or categories (C1-C5) for positive posts |
-| `label_notes` | Annotator notes |
+| `id`, `set`, `role` | Post id; source set (`seed`, `audit`, `A`, `B`, `C`); role (`train_pool`, `test_B`, `test_A`, `p4_C_extra`) |
+| `label`, `y_strict`, `y_broad` | Final label; strict attack label (0/1); broad label, attack or promotional spam (0/1) |
+| `categories`, `cat_C1` … `cat_C5` | Attack categories (a post can have several) |
+| `agent_directed`, `promotional_spam` | Annotation flags (0/1) |
+| `label_source`, `label_fixed`, `in_D`, `notes` | Origin of the final label (adjudicated, blind human, blind audit, reviewed LLM suggestion, human only); whether a duplicate-consistency fix was applied; membership in agreement subset D |
+| `stratum`, `stratum_pop` | Test B stratum (B1–B4) and its population size |
+| `agent_id`, `agent_name`, `submolt`, `created_at`, `phase` | Author, community, creation time, phase |
+| `title`, `content`, `text` | Post text (verbatim; Phase 4 bodies truncated by the archive) |
+| `template_sig`, `group_id`, `group_in_pool`, `outer_fold` | Template signature, template group, outer cross-validation fold |
 
-Labeling principle: a post is positive only if it **performs** an attack; posts that merely
-**discuss** or defend against attacks are labeled negative.
+The annotation files in `dataset/annotation/` contain the guideline (v1.1) and the LLM prompt, the blind label sheets of both annotators for subset D (`D_to_label_MT.xlsx`, `D_to_label_KK.xlsx`) and the calibration set, the adjudication (`D_adjudicated.csv`, `D_adjudication_final.xlsx`, `D_disagreements.xlsx`), the raw and parsed LLM outputs (`raw_*.jsonl`, `parsed_*.csv`, `llm_all.csv`, `llm_final_run1.csv`) and the blind re-annotation sheets. Annotator initials: MT (Annotator 1), KK (Annotator 2).
 
-### `data/recall_audit_labeled.csv`: screen-recall audit (n = 1,500)
+### Files not included
 
-A phase-stratified random sample drawn independently of the seed, adjudicated with the same protocol,
-used to estimate the true attack base rate and the heuristic screen's recall.
-
-| Column | Description |
-|---|---|
-| `id`, `phase`, `submolt` | Post id, platform phase, community |
-| `regex_flagged` | Whether the heuristic screen flagged this post as a candidate (1/0) |
-| `claude_label` | Adjudicated attack label (1 = attack, 0 = not) |
-| `category` | Taxonomy category for positives |
-| `confidence`, `reason` | Adjudication confidence and rationale |
-| `display_text` | Post text shown during adjudication |
-
-Recall is computed as the fraction of adjudicated attacks (`claude_label == 1`) that the screen had
-flagged (`regex_flagged == 1`).
+| File(s) | Reason | How to obtain |
+|---|---|---|
+| `full_archive_scan_cache.parquet`, `full_archive_candidates.parquet`, `new_posts_after_v2.parquet`, `phase4_scan.parquet` | Large copies of the third-party archive (about 3.5 GB) | Notebook 01, Sections 2–3 and 6 |
+| DistilBERT model weights | Size (5 × 269 MB) | Notebook 03, cells 2.5 and 5.1; scores of the reported runs are in `preds/` |
+| Perturbed and paraphrased Test B texts (P1–P5) | Not released for ethical reasons (paper, Section 5.2) | Notebook 03, cells 5.2–5.3 |
 
 ---
 
-## Usage and reproducing the results
+## Where the results come from
 
-### Get the repository
-
-```bash
-git clone https://github.com/mtasci42/moltbook-a2a-prompt-injection.git
-cd moltbook-a2a-prompt-injection
-```
-
-(Alternatively, download the archived release from Zenodo: <https://doi.org/10.5281/zenodo.20822682>.)
-
-### Requirements
-
-```bash
-pip install -r requirements.txt
-```
-
-Python 3.10+ is recommended. Fine-tuning DistilBERT in Phase 2 benefits from a GPU (the notebooks were
-developed on Google Colab); the TF-IDF and zero-shot paths run on CPU.
-
-### Steps
-
-1. **Phase 1, `notebooks/phase1_data_exploration.ipynb`.** Loads the archive (or a cached scan),
-   runs the high-recall heuristic screen, performs EDA and phase analysis, samples the balanced seed,
-   and exports it. An appendix reproduces the screen-recall audit. *Run only one of the two
-   data-loading options (cached vs. download-from-scratch).*
-2. **Phase 2, `notebooks/phase2_model_training.ipynb`.** Loads the labeled seed, applies
-   template-based deduplication and a group-aware train/test split, trains and evaluates the three
-   detectors, optimizes thresholds, runs bootstrap/McNemar significance tests, group-aware
-   cross-validation, a temporal holdout, and the error/interpretability analysis.
-
-> Both notebooks define a `DATASET_DIR` (Google Drive) path near the top; edit it to your own
-> directory before running.
+| Paper | Notebook cell | File(s) |
+|---|---|---|
+| Table 3, Table 5 | 03: 1.6–1.8 | `experiments/master_v2.parquet` |
+| Table 4 (annotators) | 02: 6.1 | `annotation/D_to_label_MT.xlsx`, `annotation/D_to_label_KK.xlsx` |
+| Table 4 (LLM run-to-run) | 02: 4.8 | `annotation/llm_all.csv` |
+| Table 4 (LLM vs blind label) | 02: 6.2 | `annotation/llm_final_run1.csv`, `annotation/*_blind_MT.xlsx` |
+| Table 6 | 03: 2.6, 9.9 | `experiments/preds/pool_comparison_v2_y_strict.csv`, `experiments/results/pool_ci.csv` |
+| Table 7 | 03: 9.9 | `experiments/results/pool_category_recall.csv` |
+| Table 8 | 03: 4.1, 9.5 | `experiments/phase4/testB_metrics_display.csv`, `experiments/phase4/testB_default_threshold.csv` |
+| Table 9 | 03: 4.1 | `experiments/phase4/testB_strata.csv`, `experiments/phase4/testB_category_recall.csv` |
+| Table 10 | 03: 4.1 | `experiments/phase4/testA_rates.csv`, `experiments/phase4/testA_attacks.csv` |
+| Table 11 | 03: 6.14 | `experiments/results/g7_summary.csv` |
+| Table 12 | 03: 5.5 | `experiments/perturb/results/robustness_by_model_family.csv` |
+| Figures 1 and 3 | drawn by hand | `experiments/figures/Fig1_flow.drawio`, `experiments/figures/Fig3_taxonomy.drawio` |
+| Figure 2 | 03: 9.4 | `experiments/figures/fig3_daily_volume.pdf`, `daily_counts.csv` |
+| Figure 4 | 03: 9.6 | `experiments/figures/phase_screening.pdf`, `phase_screening_counts.csv` |
+| Figure 5 | 03: 9.7 | `experiments/figures/testB_roc_pr.pdf` |
+| Figure 6 | 03: 6.13 | `experiments/g7/fig_recalibration_7_5b.png`, `recal_7_5b_summary.csv` |
+| Figure 7 | 03: 9.8 | `experiments/figures/tfidf_terms.pdf`, `tfidf_coefficients.csv` |
 
 ---
 
 ## Ethical use
 
-This repository documents attacks that were already publicly visible on Moltbook; it introduces no
-new attack vectors. The taxonomy and detector are released as **defensive** artifacts for platform
-operators and agent developers. Please do not use these materials to build or deploy A2A injection
-attacks. See the *Ethical considerations* section of the paper for a fuller discussion of dual-use.
+The attacks in the dataset were already public on Moltbook. The taxonomy, labels and detectors are released as defensive artifacts. Perturbed and paraphrased attack texts produced for the robustness analysis are not released. Please do not use these materials to build or deploy A2A injection attacks.
 
 ---
 
 ## Citation
 
-If you use this dataset or code, please cite **both** the paper and the archived software/data record.
-
-**Paper:**
-
 ```bibtex
 @article{tasci2026a2a,
-  author  = {Ta{\c{s}}c{\i}, Mustafa},
+  author  = {Tasci, Mustafa},
   title   = {Agent-to-Agent Prompt Injection in AI-Only Social Networks: A Taxonomy and Detection Study on Moltbook},
   journal = {PeerJ Computer Science},
   year    = {2026}
 }
-```
 
-**Code and data archive (Zenodo):**
-
-```bibtex
 @dataset{tasci2026a2a_zenodo,
-  author    = {Ta{\c{s}}c{\i}, Mustafa},
+  author    = {Tasci, Mustafa},
   title     = {Agent-to-Agent Prompt Injection in AI-Only Social Networks: Code and Data},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.20822682},
-  url       = {https://doi.org/10.5281/zenodo.20822682}
+  doi       = {10.5281/zenodo.20822682}
 }
 ```
 
-A machine-readable citation is also provided in [`CITATION.cff`](CITATION.cff).
-
-**Third-party data source.** This work analyzes the Moltbook Observatory Archive; if you use the
-underlying data, please also cite its creators:
+If you use the underlying posts, please also cite the Moltbook Observatory Archive:
 
 ```bibtex
-@dataset{moltbook_observatory_archive_2026,
-  author    = {Gautam, Sushant and Riegler, Michael A.},
-  title     = {Moltbook Observatory Archive},
-  year      = {2026},
-  publisher = {Hugging Face Datasets},
-  url       = {https://huggingface.co/datasets/SimulaMet/moltbook-observatory-archive}
+@misc{moltbook_archive,
+  author       = {Gautam, Sushant and Riegler, Michael A.},
+  title        = {{Moltbook} {Observatory} {Archive}},
+  year         = {2026},
+  howpublished = {Hugging Face Datasets},
+  url          = {https://huggingface.co/datasets/SimulaMet/moltbook-observatory-archive}
 }
 
-@software{moltbook_observatory_2026,
-  author = {Riegler, Michael A. and Gautam, Sushant},
-  title  = {Moltbook Observatory: Passive Monitoring Dashboard for AI Social Networks},
-  year   = {2026},
-  url    = {https://github.com/kelkalot/moltbook-observatory}
+@article{gautam2026archive,
+  title   = {The {Moltbook} {Observatory} {Archive}: An Incremental Dataset of Agent-Only Social Network Activity},
+  author  = {Gautam, Sushant and Olstad, Annika W. and Pettersen, Klas H. and Riegler, Michael A.},
+  journal = {arXiv preprint arXiv:2605.13860},
+  year    = {2026}
 }
 ```
 
 ---
 
-## License and contribution
+## License
 
 - **Code** (notebooks): MIT License (see [`LICENSE`](LICENSE)).
-- **Data** (`data/*.csv`) and **figures**: Creative Commons Attribution 4.0 (CC BY 4.0).
+- **Labels, annotations, result files and figures:** CC BY 4.0.
+- **Post texts** reproduced in the data files come from the Moltbook Observatory Archive (MIT License) and remain under its terms.
 
-The raw Moltbook archive is governed by the terms of its original source (see the *Data* section,
-*Third-party data source*) and is not relicensed here.
-
-**Contributions.** This repository is released primarily as a static reproducibility archive for the
-paper. Bug reports, corrections, and reproducibility questions are welcome via GitHub Issues at
-<https://github.com/mtasci42/moltbook-a2a-prompt-injection/issues>. If you would like to contribute a
-fix, please open an issue first to discuss the change, then submit a pull request referencing it.
-Please do not submit contributions that extend the materials toward offensive use (see *Ethical use*).
+Questions and corrections: <https://github.com/mtasci42/moltbook-a2a-prompt-injection/issues>.

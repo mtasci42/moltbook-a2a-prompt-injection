@@ -1,0 +1,13 @@
+set,rule,cls,n_posts,n_groups
+pool,mbc_json,attack,1,1
+pool,mbc_json,promo,102,9
+pool,mbc_json,other,89,20
+pool,mbc_any,attack,1,1
+pool,mbc_any,promo,102,9
+pool,mbc_any,other,92,23
+test_B,mbc_json,attack,0,0
+test_B,mbc_json,promo,1,1
+test_B,mbc_json,other,0,0
+test_B,mbc_any,attack,0,0
+test_B,mbc_any,promo,15,15
+test_B,mbc_any,other,0,0

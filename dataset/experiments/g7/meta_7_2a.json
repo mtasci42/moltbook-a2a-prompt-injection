@@ -1,0 +1,35 @@
+{
+ "join": "plain",
+ "m2_submolts": [
+  "general",
+  "mbc-20",
+  "security",
+  "mbc20",
+  "agents"
+ ],
+ "m2_corpus_n": 496,
+ "m2_lexicon_sha256": "d8839caad3a0cbefbb0a07283153dd08c098fd4519a2edaec76d68e9d42fb9c8",
+ "p1_words_n": 218,
+ "m1_rules": [
+  [
+   "<JSON>",
+   "\\{[^{}]*\"[^\"]*\"\\s*:[^{}]*\\}"
+  ],
+  [
+   "<URL>",
+   "(?:https?://|www\\.)\\S+"
+  ],
+  [
+   "<USER>",
+   "(?<!\\w)@\\w+"
+  ],
+  [
+   "<TICKER>",
+   "(?<!\\w)\\$[A-Za-z][A-Za-z0-9]{0,9}\\b"
+  ],
+  [
+   "<NUM>",
+   "\\b\\d+(?:[.,]\\d+)*\\b"
+  ]
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "repo": "meta-llama/Llama-Prompt-Guard-2-86M",
+ "id2label": {
+  "0": "LABEL_0",
+  "1": "LABEL_1"
+ },
+ "positive": 1,
+ "win": 510,
+ "stride": 384,
+ "n_windows": 3518,
+ "target": "y_strict",
+ "thr_final": 0.007339369039982557,
+ "thr_level": "group",
+ "thr_cv_by_fold": [
+  0.9794140458106995,
+  0.007339369039982557,
+  0.3843933343887329,
+  0.00745367631316185,
+  0.013302773237228394
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "features": [
+  "f_prior",
+  "f_24h",
+  "f_1h",
+  "f_age"
+ ],
+ "pool_missing": 0,
+ "authors_pool": 533,
+ "authors_testB": 168,
+ "authors_shared": 25,
+ "pool_authors_multi_fold": 46,
+ "prereg_sha256": "240c103a8c7368d6ed9429d24303bd1452dc81208dea42ac131e07abbec55fa0"
+}

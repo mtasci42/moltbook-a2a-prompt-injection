@@ -1,0 +1,14 @@
+{
+ "frozen_at": "2026-12-06T05:54:30",
+ "sha256": "a0884c190f778a224a47ced0367992f16be697c58a80cdf754545394178d2275",
+ "plan": {
+  "study": "PeerJ CS #142706, y_broad sensitivity",
+  "approved": "Mustafa Tasci, 2026-12-06 08:53",
+  "target": "y_broad = ATTACK or promotional_spam",
+  "part1": "TF-IDF retrained on y_broad, 2.2 protocol, evaluated on pool OOF, Test B, Test A (y_broad labels)",
+  "part2": "existing strict-trained scores (TF-IDF, DistilBERT 5 seeds, ProtectAI, PG2, Qwen) vs y_broad labels, own thresholds; y_strict shown alongside",
+  "part3": "paired group bootstrap: broad-trained vs strict-trained TF-IDF on y_broad (Test B, Test A)",
+  "metrics": "group ROC-AUC, PR-AUC (group bootstrap 95% CI; DistilBERT mean±std), F1, recall, FPR at own threshold",
+  "limitation": "DistilBERT not retrained on y_broad"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "model": "TF-IDF+LR",
+ "target": "y_strict",
+ "C": 300.0,
+ "thr": 0.2927187521734791,
+ "thr_level": "group",
+ "selection_table": [
+  {
+   "C": 0.1,
+   "group_pr_auc": 0.3594,
+   "post_pr_auc": 0.7108
+  },
+  {
+   "C": 0.3,
+   "group_pr_auc": 0.5393,
+   "post_pr_auc": 0.8064
+  },
+  {
+   "C": 1.0,
+   "group_pr_auc": 0.6553,
+   "post_pr_auc": 0.8617
+  },
+  {
+   "C": 3.0,
+   "group_pr_auc": 0.6975,
+   "post_pr_auc": 0.8799
+  },
+  {
+   "C": 10.0,
+   "group_pr_auc": 0.7149,
+   "post_pr_auc": 0.8861
+  },
+  {
+   "C": 30.0,
+   "group_pr_auc": 0.7212,
+   "post_pr_auc": 0.8882
+  },
+  {
+   "C": 100.0,
+   "group_pr_auc": 0.7163,
+   "post_pr_auc": 0.8875
+  },
+  {
+   "C": 300.0,
+   "group_pr_auc": 0.7539,
+   "post_pr_auc": 0.8999
+  }
+ ]
+}
