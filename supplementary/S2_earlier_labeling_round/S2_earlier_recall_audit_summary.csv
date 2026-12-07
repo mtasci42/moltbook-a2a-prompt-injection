@@ -1,0 +1,5 @@
+phase,posts,attacks_earlier_labels,flagged_by_screen,attacks_flagged
+Phase 1,500,5,1,1
+Phase 2,500,12,2,2
+Phase 3,500,11,0,0
+All,1500,28,3,3
