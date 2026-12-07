@@ -56,7 +56,15 @@ On Moltbook, a social network in which only AI agents post, agents read content 
 │       ├── models/                  # final TF-IDF model; DistilBERT run metadata
 │       ├── archive_v1_tiebreak/     # outputs of the earlier, hardware-dependent TF-IDF vocabulary
 │       └── preds_repro_check/       # reproducibility check of the TF-IDF cell
-├── supplementary/                   # Supplementary Files S1–S7 of the paper
+├── supplementary/                   # Supplementary Files S1–S7 of the paper (README in each folder)
+│   ├── S1_annotation_guideline/     # annotation guideline v1.1
+│   ├── S2_earlier_labeling_round/   # earlier recall audit; earlier-to-strict label transitions
+│   ├── S3_llm_preannotation_prompt/ # LLM pre-annotation prompt and output schema
+│   ├── S4_archived_tfidf_vocabulary/# results with the earlier TF-IDF vocabulary
+│   ├── S5_llm_judge_prompt/         # Qwen3-4B judge prompt and scoring
+│   ├── S6_preregistration/          # evaluation plans and departures
+│   └── S7_detailed_results/         # detailed results tables (pool, Phase 4, robustness,
+│                                    # generalization, context, broad definition)
 ├── requirements.txt
 ├── CITATION.cff
 └── LICENSE
