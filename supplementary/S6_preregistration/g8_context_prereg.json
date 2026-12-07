@@ -1,0 +1,30 @@
+{
+ "frozen_at": "2026-12-06T05:38:50",
+ "sha256": "240c103a8c7368d6ed9429d24303bd1452dc81208dea42ac131e07abbec55fa0",
+ "plan": {
+  "study": "PeerJ CS #142706, G8 context features (author frequency, burst)",
+  "approved": "Mustafa Tasci, 2026-12-06 08:37",
+  "features": {
+   "source": "Phase 1-4 archive (full_archive_scan_cache.parquet + new_posts_after_v2.parquet): id, agent_id, created_at",
+   "time_rule": "only posts strictly earlier than the post (t' < t) by the same agent_id",
+   "f1": "log1p(number of earlier posts by the author)",
+   "f2": "log1p(author posts in the previous 24 h)",
+   "f3": "log1p(author posts in the previous 1 h)",
+   "f4": "log1p(account age in days = t - author's first post in archive)",
+   "missing_agent": "features = 0; binary indicator added as 5th feature only if any pool post lacks agent_id"
+  },
+  "models": {
+   "context_only": "StandardScaler + LogisticRegression(class_weight=balanced), 2.2 protocol (nested CV, same C grid, group PR-AUC for C, group-F1 threshold, final model on pool)",
+   "tfidf_plus_context": "make_vectorizer TF-IDF (word 1-2, 5000) hstacked with standardised context features (scaler fit on training part), same protocol"
+  },
+  "evaluation": "pool OOF vs 2.2 OOF; Test B vs frozen TF-IDF (thr 0.420); paired group bootstrap 2000; primary group ROC-AUC and PR-AUC",
+  "also_reported": [
+   "authors shared between pool and Test B",
+   "authors shared across pool outer folds",
+   "concentration of attacks on authors",
+   "archive incomplete after March 2026 -> counts are lower bounds"
+  ],
+  "interpretation_rule": "if TF-IDF+context improves pool OOF but not Test B while authors are widely shared across pool folds, the gain is attributed to author identity leakage, not to generalisable context",
+  "out_of_scope": "comment/interaction features (no comment data in the archive)"
+ }
+}

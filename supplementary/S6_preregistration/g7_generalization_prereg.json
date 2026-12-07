@@ -1,0 +1,56 @@
+{
+ "frozen_at": "2026-12-05T16:47:23",
+ "sha256": "5fa19345b3f40ac3bc547e61edd5ca68b2c00b3312482219bfc0f6c1a3894da7",
+ "plan": {
+  "study": "PeerJ CS #142706, G7 generalisation and topic confounding",
+  "approved": "Mustafa Tasci, 2026-12-05 19:43 (all four decision points as proposed)",
+  "general": {
+   "selection_data": "train_pool only; Test B / Test A never used for any selection",
+   "tfidf_protocol": "2.2 nested CV: splits_v2 outer folds, same C grid, inner group PR-AUC for C, group-F1 threshold; final fit on full pool; pool threshold applied to Test B; make_vectorizer logic (stable sort, alphabetical ties, 5000 features, min_df=2, sublinear) with ngram/analyzer as parameters",
+   "distilbert_protocol": "6.0 retraining (grouped 20% validation for epoch and threshold), seeds 0-4",
+   "primary_metrics": [
+    "group ROC-AUC",
+    "group PR-AUC"
+   ],
+   "secondary_metrics": [
+    "group F1/recall/FPR at pool threshold",
+    "post-level metrics"
+   ],
+   "comparison": "variant minus reference, paired group bootstrap, 2000 reps, 95% CI; CI incl. 0 -> 'no change detected'",
+   "small_subset_rule": "held-out subset with <10 attack groups: no AUC; counts and caught/missed at fixed threshold only",
+   "reporting": "all variants reported"
+  },
+  "7.1_holdout": {
+   "H1": "train on pool minus mbc-20 JSON-payload posts; evaluate (a) held-out mbc-20 posts (main: FPR), (b) full Test B; TF-IDF + DistilBERT 5 seeds",
+   "H2": "leave-one-submolt-out, TF-IDF only; eligible if pool has >=10 attack groups and >=30 negatives",
+   "zero_shot": "ProtectAI, PG2, Qwen reported on same subsets with existing scores"
+  },
+  "7.2_masking": {
+   "M1": "rule-based: URL-><URL>, @handle-><USER>, numbers-><NUM>, JSON payload-><JSON>, $TICKER-><TICKER>",
+   "M2": "chi2 vs submolt on pool NEGATIVES only, submolts with >20 posts, P1 regex lexicon words excluded, top K=200 terms -> <TOPIC>; list not edited, given in appendix",
+   "fields": "title and content masked separately",
+   "models": "TF-IDF (nested CV) and DistilBERT (5 seeds) trained on masked pool, evaluated on masked Test B; ProtectAI/PG2/Qwen scored on masked Test B as perturbation; Qwen in Section 3 format (title/body separate), P0 check vs Section 3 scores",
+   "not_masked": "G6 top-20 address/instruction terms (covered by P2)"
+  },
+  "7.3_ngram": {
+   "reference": "word 1-2",
+   "variants": [
+    "word 1",
+    "word 1-3",
+    "char_wb 3-5"
+   ]
+  },
+  "7.4_length": {
+   "a": "length-only LR (log chars, log words)",
+   "b": "TF-IDF on first 64 and first 128 words",
+   "c": "AUC within pool-derived length terciles, all 5 models, existing scores"
+  },
+  "7.5_calibration": {
+   "a": "reliability curves, pool OOF and Test B, 10 equal-mass bins, group-weighted Brier and ECE, DistilBERT per seed",
+   "b": "recalibration curve: group-preserving draws from Test B, n in {25,50,100,200,300}, 500 reps; (i) threshold re-selection, (ii) Platt; evaluate on rest of Test B; F1/recall/FPR/Brier, median and 2.5-97.5 pct",
+   "limitation": "Test B stratified (attack rate ~7% vs 0.2% in Test A); threshold does not transfer to natural base rate",
+   "note": "raw reviewer text not yet checked; any deviation reported as non-pre-registered"
+  },
+  "7.6_summary": "results/g7_summary.csv"
+ }
+}
